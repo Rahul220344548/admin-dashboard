@@ -40,7 +40,30 @@ body{
 }
 .article{
     grid-column: 1 / 2;
+}
 
+.article .card{
+    height: 125px;
+    border-left: 0.5em solid orange;
+    border-radius: 10px;
+}
+
+.article .card{
+    background-color: aliceblue;
+    color: black;
+    text-align: start;
+}
+
+.card p {
+    color: black;
+    font-weight: normal;
+    font-size: 1em;
+    padding: 5px;
+}
+
+.card .title{
+    font-size: 18px;
+    text-align: start;
 }
 
 .sidebar-two{
