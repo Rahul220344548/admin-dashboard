@@ -36,7 +36,6 @@ body{
     font-size: var(--font-size);
     display: grid;
     align-content: start;
-    /* padding: var(--padding); */
     grid-row: 1 / -1;
     list-style-type: none;
     
@@ -111,15 +110,22 @@ body{
     display: flex;
     flex: 2;
 }
-
+.user-info-inner{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 1em;
+    letter-spacing: 0.2em;
+}
 .user-name{
     font-weight: bolder;
     font-size: var(--font-size);
-    letter-spacing: 0.2em;
+    
 }
 
-.user-info-logo {
-    
+.user-info-logo img {
+    width: 100px;
+    height: 100%;
 }
 
 .item-container{
