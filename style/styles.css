@@ -10,6 +10,7 @@
     --header-buttton-color: deepskyblue;
     --card-color: GhostWhite;
     --font-size: max(1.5em,3vh);
+    --content-font-size: max(0.8em,1.5vh);
     --header-margin-gap: 2rem;
     /* clamp(1.5rem, 5vh, 3rem) */
     --text-color: white;
@@ -47,7 +48,8 @@ body{
 .main-content-sidebar{
     grid-column: 3 / 4;
     grid-row: 2;
-    padding: 0.5em;
+    padding: 0.5rem;
+    font-size: var(--content-font-size);
     background-color: var(--main-color);
 }
 
@@ -175,7 +177,7 @@ body{
 }
 
 .main-content{
-    padding: var(--padding);
+    padding: 0.5rem;
     background-color: var(--main-color);
 }
 
@@ -202,7 +204,7 @@ body{
 .card p {
     color: black;
     font-weight: normal;
-    font-size: 1em;
+    font-size: var(--content-font-size);
     padding: 5px;
 }
 
@@ -222,7 +224,7 @@ body{
 .annoucements{
     border-bottom: 1px solid grey;
     margin: var(--side-bar-gap);
-     padding: var(--side-bar-gap);
+    padding: var(--side-bar-gap);
 }
 
 .trending-content{
