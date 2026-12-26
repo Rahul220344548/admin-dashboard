@@ -1,19 +1,40 @@
 :root{
-    --main-gap: 1em;
-    --side-bar-gap: 0.5rem;
-    --padding: 1.5rem;
-    --img-width: 25px;
-    --img-height: 25px;
-    --border-radius: 10px;
-    --main-color: #F5F5F5;
-    --sidebar-color: RoyalBlue;
-    --header-buttton-color: deepskyblue;
-    --card-color: GhostWhite;
-    --card-border-color: orange;
-    --font-size: max(1.5em,3vh);
-    --content-font-size: max(0.8em,1.5vh);
-    --header-margin-gap: 2rem;
-    --text-color: white;
+    /*Spacings */
+    --spacing-xs: 0.2rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+
+    /* Colors */
+    --color-sidebar: RoyalBlue;
+    --color-hovereffect: black;
+    --color-main-content:#F5F5F5;
+    --color-card: GhostWhite;
+    --color-text: white;
+    --color-card-border: orange;
+    --color-header-button: deepskyblue;
+
+    /* Typography */
+    --font-size-header: max(1.5em, 3vh);
+    --font-size-article: max(0.8em,1.5vh);
+    --font-weight-bold: 700;
+
+    /* Icon sizes */
+    --size-icon: 25px;
+    --size-icon-md: 50px;
+    --size-icon-lg: 100px;
+    --size-icon-xl: 200px;
+
+    /* Border radius */
+    --gap-article: 15px;
+    --radius-card: 10px;
+    --radius-md: 15px;
+    --border-radius: 15px;
+    
+    /* Shadows */
+    --shadow-sm: 1px 1px 5px gray;
+    --shadow-md: 0px 4px 10px rgba(0, 0, 0, 0.15);
 }
 @font-face {
     font-family: my-font;
@@ -48,18 +69,18 @@ body{
 .main-content-sidebar{
     grid-column: 3 / 4;
     grid-row: 2 / 4;
-    background-color: var(--main-color);
+    background-color: var(--color-main-content);
 }
 
 .main-content-sidebar,
 .main-content{
-    padding: 1em;
+    padding: var(--spacing-md);
 }
 
 .sidebar{
-    background-color: var(--sidebar-color);
-    color: var(--text-color);
-    font-size: var(--font-size);
+    background-color: var(--color-sidebar);
+    color: var(--color-text);
+    font-size: var(--font-size-header);
     display: grid;
     align-content: start;
     grid-row: 1 / -1;
@@ -72,25 +93,25 @@ body{
 
 .sidebar li {
     display: flex;
-    gap: var(--main-gap);
+    gap: var(--spacing-md);
 }
 
 .sidebar img,
 .header img,
 .card_action img{
-    width: var(--img-width);
-    height: var(--img-height);
+    width: var(--size-icon);
+    height: var(--size-icon);
     filter: brightness(0) invert(1);
 }
 
 .sidebar span:hover {
-    color: black;
+    color: var(--color-hovereffect);
 } 
 
 .header,
 .item
 {
-    box-shadow: 1px 1px 5px gray;
+    box-shadow: var(--shadow-sm);
     position: relative;
     z-index: 1;
 }
@@ -104,7 +125,7 @@ body{
 .header-row-two{
     display: flex;
     align-items: center;
-    margin: var(--header-margin-gap);
+    margin: var(--spacing-xl);
     flex-wrap: wrap;
 }
 
@@ -121,7 +142,7 @@ body{
 
 .search-section{
     display: flex;
-    gap: var(--main-gap);
+    gap: var(--spacing-md);
     flex: 2;
 }
 
@@ -132,7 +153,7 @@ body{
 }
 
 .search-bar input[type="search"]{
-    background-color: var(--main-color);
+    background-color: var(--color-main-content);
     border: 1px solid gray;
     padding: 0.4rem;
     border-radius: 1em;
@@ -141,7 +162,7 @@ body{
 }
 .profile-section{
     display: flex;
-    gap: var(--main-gap);
+    gap: var(--spacing-md);
     flex: 1;
     justify-content: center;
     align-items: center;
@@ -156,17 +177,17 @@ body{
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin: 1em;
-    letter-spacing: 0.2em;
+    margin: var(--spacing-md);
+    letter-spacing: var(--spacing-xs);
 }
 .user-name{
     font-weight: bolder;
-    font-size: var(--font-size);
+    font-size: var(--font-size-header);
     
 }
 
 .user-info-logo img {
-    width: 100px;
+    width: var(--size-icon-lg);
     height: 100%;
 }
 
@@ -174,68 +195,64 @@ body{
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: var(--spacing-md);
 }
 
 .item {
-    background-color: var(--header-buttton-color);
-    border-radius: 1rem;
-    padding: 0.5rem 1rem;
+    background-color: var(--color-header-button);
+    border-radius: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
     text-align: center;
-    color: white;
+    color: var();
     flex: 0 0 auto;
     white-space: nowrap;
 }
 
 .main-content{
-    background-color: var(--main-color);
+    background-color: var(--color-main-content);
 }
 
 .article{
     grid-column: 1 / 2;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-    gap: 15px;
+    gap: var(--gap-article);
     
 }
 
 .article .card{
-    height: 200px;
-    border-left: 0.5em solid var(--card-border-color);
-    border-radius: 10px;
-    background-color: var(--card-color);
+    height: var(--size-icon-xl);
+    border-left: var(--spacing-sm) solid var(--color-card-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-card);
 }
 
 .article .card{
     color: black;
     text-align: start;
-    padding: 1rem;
+    padding: var(--spacing-md);
 }
 
 .card p {
     margin: 0;
     padding: 0;
-    color: black;
+    color: var(--color-hovereffect);
     font-weight: normal;
-    font-size: var(--content-font-size);    
+    font-size: var(--font-size-article);    
 }
 
 .card .title{
     font-size: 18px;
+    font-weight: var(--font-weight-bold);
     text-align: start;
 }
-
-/* .card_action img{
-    width: 100px;
-    height: auto;
-} */
 
 .announcment-sidebar-two,
 .trending-sidebar
 {
-   background-color:var(--card-color);
-   border-radius: var(--border-radius);
-   font-size: var(--content-font-size);
+   background-color:var(--color-card);
+   border-radius: var(--radius-card);
+   font-size: var(--font-size-article);
 }
 
 #noborder{
@@ -247,13 +264,13 @@ body{
 .card
 {
     border: none;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--shadow-md);
 }
 
 .annoucements{
     border-bottom: 1px solid grey;
-    margin: var(--side-bar-gap);
-    padding: 1rem;
+    margin: var(--spacing-sm);
+    padding: var(--spacing-md);
 }
 
 .annoucements h3,
@@ -262,24 +279,30 @@ body{
 }
 .trending-content{
     display: flex;
-    margin: var(--side-bar-gap);
-    padding: var(--side-bar-gap);
+    margin: var(--spacing-sm);
+    padding: var(--spacing-sm);
 }
 
 .trending-inner{
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin: var(--side-bar-gap);
+    margin: var(--spacing-sm);
 }
 .trending-logo{
-    width: 50px;
+    width: var(--size-icon-md);
     height: auto;
 }
 .card{
     display: flex;
     flex-direction: column;
 }
+.card:hover{
+    transform: scale(1.1);
+    margin: var(--spacing-md);
+    cursor: pointer;
+}
+
 .card_action{
     display: flex;
     margin-top: auto;
@@ -291,6 +314,6 @@ body{
     background-color: transparent;
 }
 
-.btn:hover {
-  background: gray;
+.btn:active{
+    box-shadow: 2px 2px 5px var(--color-card-border);
 }
