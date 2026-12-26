@@ -9,10 +9,10 @@
     --sidebar-color: RoyalBlue;
     --header-buttton-color: deepskyblue;
     --card-color: GhostWhite;
+    --card-border-color: orange;
     --font-size: max(1.5em,3vh);
     --content-font-size: max(0.8em,1.5vh);
     --header-margin-gap: 2rem;
-    /* clamp(1.5rem, 5vh, 3rem) */
     --text-color: white;
 }
 @font-face {
@@ -27,30 +27,33 @@ body{
 }
 
 .parent{
-    border: solid black 2px;
+    
     display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
-    grid-template-rows: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr 1fr;
     min-height: 100vh;
     font-family: my-font, 'Times New Roman', Times, serif;
 }
 
 .header{
     grid-column: 2 / 4 ;
-    grid-row: 2 / -3 ;
 }
 
 .main-content{
     grid-column: 2 / 3;
-    grid-row: 2;
+    grid-row: 2 / 4;
+    
 }
 
 .main-content-sidebar{
     grid-column: 3 / 4;
-    grid-row: 2;
-    padding: 0.5rem;
-    font-size: var(--content-font-size);
+    grid-row: 2 / 4;
     background-color: var(--main-color);
+}
+
+.main-content-sidebar,
+.main-content{
+    padding: 1em;
 }
 
 .sidebar{
@@ -65,8 +68,7 @@ body{
 }
 
 .sidebar > ul[class="logo"] {
-    background-color: red;
-    justify-self: end;
+    
 }
 
 .sidebar li {
@@ -75,7 +77,8 @@ body{
 }
 
 .sidebar img,
-.header img{
+.header img,
+.card_action img{
     width: var(--img-width);
     height: var(--img-height);
     filter: brightness(0) invert(1);
@@ -86,17 +89,15 @@ body{
 } 
 
 .header,
-.item,
-.card,
-.announcment-sidebar-two,
-.trending-sidebar
+.item
 {
     box-shadow: 1px 1px 5px gray;
     position: relative;
     z-index: 1;
 }
 
-.header img{
+.header img,
+.card_action img{
     filter: brightness(1) invert(0);
 }
 
@@ -105,6 +106,18 @@ body{
     display: flex;
     align-items: center;
     margin: var(--header-margin-gap);
+    flex: wrap;
+}
+
+.search-section,
+.search-bar,
+.user-info-section,
+.item-container {
+    min-width: 0;
+}
+
+.item-container {
+    flex-wrap: wrap;
 }
 
 .search-section{
@@ -177,21 +190,20 @@ body{
 }
 
 .main-content{
-    padding: 0.5rem;
     background-color: var(--main-color);
 }
 
 .article{
     grid-column: 1 / 2;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
     gap: 15px;
     
 }
 
 .article .card{
     height: 200px;
-    border-left: 0.5em solid orange;
+    border-left: 0.5em solid var(--card-border-color);
     border-radius: 10px;
     background-color: var(--card-color);
 }
@@ -199,13 +211,15 @@ body{
 .article .card{
     color: black;
     text-align: start;
+    padding: 1rem;
 }
 
 .card p {
+    margin: 0;
+    padding: 0;
     color: black;
     font-weight: normal;
-    font-size: var(--content-font-size);
-    padding: 5px;
+    font-size: var(--content-font-size);    
 }
 
 .card .title{
@@ -213,20 +227,41 @@ body{
     text-align: start;
 }
 
+/* .card_action img{
+    width: 100px;
+    height: auto;
+} */
+
 .announcment-sidebar-two,
 .trending-sidebar
 {
    background-color:var(--card-color);
    border-radius: var(--border-radius);
-   border: none;
+   font-size: var(--content-font-size);
+}
+
+#noborder{
+    border-bottom: none;
+}
+
+.announcment-sidebar-two,
+.trending-sidebar,
+.card
+{
+    border: none;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .annoucements{
     border-bottom: 1px solid grey;
     margin: var(--side-bar-gap);
-    padding: var(--side-bar-gap);
+    padding: 1rem;
 }
 
+.annoucements h3,
+.annoucements p {
+    margin: 0;
+}
 .trending-content{
     display: flex;
     margin: var(--side-bar-gap);
@@ -244,3 +279,11 @@ body{
     height: auto;
 }
 
+.card_action button{
+    border: none;
+    background-color: transparent;
+}
+
+.btn:hover {
+  background: gray;
+}
