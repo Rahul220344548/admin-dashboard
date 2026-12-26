@@ -106,7 +106,7 @@ body{
     display: flex;
     align-items: center;
     margin: var(--header-margin-gap);
-    flex: wrap;
+    flex-wrap: wrap;
 }
 
 .search-section,
@@ -174,19 +174,18 @@ body{
 .item-container{
     display: flex;
     justify-content: center;
-    flex: 1;
-    flex-shrink: 1;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
-.item{
+.item {
     background-color: var(--header-buttton-color);
-    border-radius:  1rem;
-    margin: var(--main-gap);
-    padding: 0.5rem;
+    border-radius: 1rem;
+    padding: 0.5rem 1rem;
     text-align: center;
-    flex: 1;
     color: white;
-    min-width: 0;
+    flex: 0 0 auto;
+    white-space: nowrap;
 }
 
 .main-content{
